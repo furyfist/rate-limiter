@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from models import RegisterRequest
 
 app = FastAPI()
 
@@ -16,3 +17,9 @@ def info():
         "author" : "furyfist"
     }
 
+@app.post("/register")
+def register(data: RegisterRequest):
+    return {
+        "username": data.username,
+        "message": "user registered successfully"
+    }
