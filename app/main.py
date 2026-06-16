@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from models import RegisterRequest
+from app.models import RegisterRequest
 
 app = FastAPI()
 
