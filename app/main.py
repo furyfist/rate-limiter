@@ -1,7 +1,14 @@
 from fastapi import FastAPI
 from app.models import RegisterRequest
+from app.database import  get_db, init_db
+from contextlib import asynccontextmanager
 
-app = FastAPI()
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    init_db()
+    yield
+
+app = FastAPI(lifespan=lifespan)
 
 @app.get("/health")
 def health():
