@@ -10,7 +10,7 @@ def init_db():
     connection = sqlite3.connect('rate_limiter.db')
     cursor = connection.cursor()
 
-    with open('data.sql', 'r') as file:
+    with open('app/data.sql', 'r') as file:
         sql_script = file.read()
     
     cursor.executescript(sql_script)
